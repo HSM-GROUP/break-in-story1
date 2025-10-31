@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Breaking Story 1</title>
+<style>
+  body {
+    background-color: black;
+    color: white;
+    font-family: 'Courier New', monospace;
+    text-align: center;
+    padding-top: 50px;
+  }
+  #gameBox {
+    border: 2px solid white;
+    padding: 20px;
+    width: 60%;
+    margin: auto;
+    border-radius: 10px;
+  }
+  button {
+    background-color: #444;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  button:hover {
+    background-color: #666;
+  }
+</style>
+</head>
+<body>
+
+<div id="gameBox">
+  <h1>💥 Breaking Story 1 💥</h1>
+  <p id="story">You wake up in a broken city. The ground is shaking. What will you do?</p>
+  <div id="choices">
+    <button onclick="choose('explore')">Explore the city</button>
+    <button onclick="choose('hide')">Hide inside a building</button>
+  </div>
+</div>
+
+<script>
+function choose(action) {
+  let story = document.getElementById('story');
+  let choices = document.getElementById('choices');
+  
+  if (action === 'explore') {
+    story.textContent = "You start walking through the streets. Suddenly, a loud explosion echoes nearby...";
+    choices.innerHTML = `
+      <button onclick="choose('run')">Run towards the sound</button>
+      <button onclick="choose('escape')">Run away from the sound</button>
+    `;
+  } else if (action === 'hide') {
+    story.textContent = "You hide inside a damaged building. Dust fills the air... You hear footsteps outside.";
+    choices.innerHTML = `
+      <button onclick="choose('peek')">Peek outside</button>
+      <button onclick="choose('stay')">Stay hidden</button>
+    `;
+  } else if (action === 'run') {
+    story.textContent = "You find survivors fighting robots! The story continues...";
+    choices.innerHTML = `<button onclick="restart()">Play Again</button>`;
+  } else if (action === 'escape') {
+    story.textContent = "You escape to the forest outskirts... You survived for now.";
+    choices.innerHTML = `<button onclick="restart()">Play Again</button>`;
+  } else if (action === 'peek') {
+    story.textContent = "You peek and see soldiers searching the area. You must decide fast!";
+    choices.innerHTML = `
+      <button onclick="choose('runaway')">Run away</button>
+      <button onclick="choose('surrender')">Surrender</button>
+    `;
+  } else if (action === 'stay') {
+    story.textContent = "You stay hidden, but the building collapses... Game Over.";
+    choices.innerHTML = `<button onclick="restart()">Play Again</button>`;
+  } else if (action === 'runaway') {
+    story.textContent = "You escaped successfully. You find a secret tunnel leading underground!";
+    choices.innerHTML = `<button onclick="restart()">Play Again</button>`;
+  } else if (action === 'surrender') {
+    story.textContent = "You surrender. The soldiers take you to their camp. The mystery deepens...";
+    choices.innerHTML = `<button onclick="restart()">Play Again</button>`;
+  }
+}
+
+function restart() {
+  location.reload();
+}
+</script>
+
+</body>
+</html>
